@@ -1033,7 +1033,9 @@
             .nav-links li a{display:block;padding:14px 28px;font-size:1rem!important;}
         }
         @media (max-width:600px){
-            .logo{font-size:.95rem!important;}
+            .logo-pre{display:none;}
+            nav{padding:12px 16px!important;}
+            .logo{font-size:1rem!important;}
             .section{padding:70px 6%!important;}
             .profile{padding:100px 6% 0 6%!important;}
             .hero-text h1{font-size:2.2rem!important;}
@@ -1102,6 +1104,52 @@
         .reel-item small{color:#7f8ea0;margin-left:4px;}
         .reel-item:hover,.reel-item.on{background:#19c8ff;border-color:#19c8ff;color:#04121a;}
         .reel-item:hover small,.reel-item.on small{color:#04121a;}
+
+        /* ===== SCROLL + REVEAL UPGRADE ===== */
+        .av-stage{position:relative;z-index:1;width:100%;max-width:560px;aspect-ratio:4/3;perspective:900px;animation:floatY 6s ease-in-out infinite;cursor:crosshair;touch-action:pan-y;--mx:50%;--my:60%;--r:1px;--px:0;--py:0;}
+        .av-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .12s ease-out;}
+        .av-inner > *{position:absolute;inset:0;}
+        .av-holo{transform:translate(calc(var(--px)*-26px),calc(var(--py)*-18px));}
+        .av-grid{position:absolute;inset:4% 8%;border-radius:50%;background-image:linear-gradient(rgba(25,200,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(25,200,255,.22) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(circle,#000 25%,transparent 70%);mask-image:radial-gradient(circle,#000 25%,transparent 70%);}
+        .av-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px dashed rgba(25,200,255,.45);transform:translate(-50%,-50%);}
+        .av-ring.r1{width:78%;aspect-ratio:1;animation:avSpin 40s linear infinite;}
+        .av-ring.r2{width:60%;aspect-ratio:1;border-color:rgba(160,107,255,.5);animation:avSpin 26s linear infinite reverse;}
+        @keyframes avSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+        .av-scan{position:absolute;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,#19c8ff,transparent);opacity:.7;animation:avScan 3.6s ease-in-out infinite;}
+        @keyframes avScan{0%{top:12%}50%{top:88%}100%{top:12%}}
+        .av-roomwrap{transform:translate(calc(var(--px)*-14px),calc(var(--py)*-10px)) scale(1.04);-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%),linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 80%,transparent 100%),linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-composite:intersect;}
+        .av-room{width:100%;height:100%;object-fit:cover;display:block;border-radius:18px;-webkit-mask-image:radial-gradient(circle var(--r) at var(--mx) var(--my),#000 55%,transparent 100%);mask-image:radial-gradient(circle var(--r) at var(--mx) var(--my),#000 55%,transparent 100%);filter:saturate(1.15) contrast(1.05);}
+        .av-orbit{left:50%;top:2%;right:auto;bottom:auto;width:auto;height:96%;aspect-ratio:1;transform:translateX(-50%);animation:avSpin2 30s linear infinite;pointer-events:none;}
+        @keyframes avSpin2{to{transform:translateX(-50%) rotate(360deg)}}
+        .av-chip{position:absolute;transform:translate(-50%,-50%);}
+        .av-chip span{display:block;padding:5px 11px;border-radius:999px;font-size:.72rem;font-weight:600;color:#d6f3ff;background:rgba(12,18,30,.82);border:1px solid rgba(25,200,255,.5);white-space:nowrap;animation:avSpinR 30s linear infinite;}
+        @keyframes avSpinR{to{transform:rotate(-360deg)}}
+        .av-me{width:100%;height:100%;object-fit:cover;display:block;transform:translate(calc(var(--px)*8px),calc(var(--py)*5px));filter:drop-shadow(0 12px 22px rgba(0,0,0,.55));pointer-events:none;}
+        .av-hint{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);padding:7px 14px;border-radius:999px;font-size:.78rem;color:#cfeeff;background:rgba(12,18,30,.85);border:1px solid rgba(25,200,255,.45);white-space:nowrap;transition:opacity .4s;pointer-events:none;animation:bob 2.2s ease-in-out infinite;}
+        .av-stage.used .av-hint{opacity:0;}
+        @media (prefers-reduced-motion: reduce){.av-stage,.av-orbit,.av-ring,.av-chip span,.av-scan{animation:none!important}}
+
+        .stats-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;max-width:1000px;margin:0 auto;padding:70px 6% 30px;text-align:center;position:relative;z-index:1;}
+        .stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;background:linear-gradient(90deg,#19c8ff,#a06bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+        .stat span{color:#8b97a6;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;}
+
+        .roles-wrap{max-width:900px;margin:34px auto 60px;position:relative;}
+        .role-card{position:sticky;top:calc(96px + var(--i)*20px);display:flex;gap:22px;align-items:flex-start;padding:28px 30px;margin-bottom:46px;min-height:150px;border-radius:20px;background:linear-gradient(145deg,rgba(25,34,52,.96),rgba(14,18,28,.97));border:1px solid rgba(25,200,255,.35);box-shadow:0 18px 40px rgba(0,0,0,.45);transform-origin:50% 0;will-change:transform,filter;}
+        .rc-num{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:2.4rem;color:transparent;-webkit-text-stroke:1.5px #19c8ff;line-height:1;}
+        .role-card h3{font-family:'Space Grotesk',sans-serif;color:#fff;font-size:1.4rem;margin-bottom:8px;}
+        .role-card p{color:#a8b4c2;line-height:1.7;}
+        .ftc-channels{display:flex;flex-wrap:wrap;gap:12px;}
+        .ftc-channels[hidden],.ftc-channels a[hidden]{display:none!important;}
+
+        .timeline::before{content:'';position:absolute;left:-3px;top:0;width:3px;height:calc(var(--tl,0)*100%);background:linear-gradient(#19c8ff,#a06bff);border-radius:2px;}
+        .about-heading .w{opacity:.18;transition:opacity .15s linear;}
+
+        #spy{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:900;}
+        #spy a{position:relative;width:10px;height:10px;border-radius:50%;background:#3a4856;display:block;transition:.25s;}
+        #spy a.on{background:#19c8ff;transform:scale(1.5);}
+        #spy a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);padding:4px 10px;border-radius:6px;background:rgba(12,18,30,.92);border:1px solid rgba(25,200,255,.4);color:#d6f3ff;font-size:.72rem;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;}
+        #spy a:hover span{opacity:1;}
+        @media(max-width:900px){#spy{display:none}}
     </style>
 </head>
 <body id="top">
@@ -1143,7 +1191,7 @@
     <div class="xray-lens" id="xrayLens"></div>
 
     <nav>
-        <div class="logo-wrap"><div class="logo">PORTFOLIO · SARTHAK YADAV</div></div>
+        <div class="logo-wrap"><div class="logo"><span class="logo-pre">PORTFOLIO · </span>SARTHAK YADAV</div></div>
         
         <div class="nav-email-wrapper">
             <a href="mailto:sarthakyadav07911@gmail.com" class="nav-email">sarthakyadav07911@gmail.com</a>
@@ -1165,7 +1213,22 @@
 
     <section class="profile" id="home">
         <div class="sticky-avatar">
-            <img src="avatar.png" alt="Sarthak Yadav Avatar" class="floating-avatar">
+            <div class="av-stage" id="avStage">
+                <div class="av-inner" id="avInner">
+                    <div class="av-holo"><div class="av-grid"></div><div class="av-ring r1"></div><div class="av-ring r2"></div><div class="av-scan"></div></div>
+                    <div class="av-roomwrap"><img class="av-room" id="avRoom" src="avatar.png" alt="" aria-hidden="true"></div>
+                    <div class="av-orbit">
+                        <div class="av-chip" style="left:50%;top:0"><span>Python</span></div>
+                        <div class="av-chip" style="left:93.3%;top:25%"><span>Arduino</span></div>
+                        <div class="av-chip" style="left:93.3%;top:75%"><span>OpenCV</span></div>
+                        <div class="av-chip" style="left:50%;top:100%"><span>CAD</span></div>
+                        <div class="av-chip" style="left:6.7%;top:75%"><span>n8n</span></div>
+                        <div class="av-chip" style="left:6.7%;top:25%"><span>FTC #37791</span></div>
+                    </div>
+                    <img class="av-me" src="avatar-cutout.png" alt="Sarthak Yadav avatar" onerror="this.onerror=null;this.src='avatar.png'">
+                </div>
+                <div class="av-hint" id="avHint">✨ Hover to reveal my world</div>
+            </div>
         </div>
 
         <div class="scroll-content">
@@ -1197,7 +1260,8 @@
                     <a href="#olympiads" class="pill">Olympiad Scholar</a>
                     <a href="#tech-stack" class="pill">Python & Computer Vision</a>
                     <a href="#robotics" class="pill">Arduino Hardware</a>
-                    <a href="#tech-stack" class="pill">Basic CAD Modeling</a>
+                    <a href="#tech-stack" class="pill">CAD Modeling</a>
+                    <a href="#tech-stack" class="pill">n8n Automation</a>
                     <a href="#minigame" class="pill">Gaming</a>
                 </div>
             </div>
@@ -1206,9 +1270,16 @@
     </section>
 
     <div class="marquee"><div class="marquee-track">
-        <span class="f">ROBOTICS</span><span>OLYMPIADS</span><span class="f">FTC #37791</span><span>PYTHON</span><span class="f">AKATSUKI ROBOTICS</span><span>ARDUINO</span><span>CAD</span><span class="f">MITTY VERSE</span><span>GAMING</span>
-        <span class="f">ROBOTICS</span><span>OLYMPIADS</span><span class="f">FTC #37791</span><span>PYTHON</span><span class="f">AKATSUKI ROBOTICS</span><span>ARDUINO</span><span>CAD</span><span class="f">MITTY VERSE</span><span>GAMING</span>
+        <span class="f">ROBOTICS</span><span>OLYMPIADS</span><span class="f">FTC #37791</span><span>PYTHON</span><span class="f">AKATSUKI ROBOTICS</span><span>ARDUINO</span><span>CAD</span><span>N8N</span><span class="f">MITTY VERSE</span><span>GAMING</span>
+        <span class="f">ROBOTICS</span><span>OLYMPIADS</span><span class="f">FTC #37791</span><span>PYTHON</span><span class="f">AKATSUKI ROBOTICS</span><span>ARDUINO</span><span>CAD</span><span>N8N</span><span class="f">MITTY VERSE</span><span>GAMING</span>
     </div></div>
+
+    <section class="stats-band" id="statsBand">
+        <div class="stat"><b data-count="10" id="statHonors">0</b><span>Honors &amp; Olympiads</span></div>
+        <div class="stat"><b data-count="3" data-suffix="-Day">0</b><span>Felix Plaza Outreach</span></div>
+        <div class="stat"><b data-count="37791" data-prefix="#">0</b><span>FTC Team Akatsuki</span></div>
+        <div class="stat"><b data-count="4">0</b><span>Team Roles in FTC</span></div>
+    </section>
 
     <!-- 🛠️ WHAT I DO SECTION -->
     <section class="section" id="skills" style="background: rgba(19, 21, 33, 0.2);">
@@ -1275,7 +1346,14 @@
     <section class="section" id="ftc" style="background: rgba(19, 21, 33, 0.2);">
         <h2 class="section-title slide-up">FTC ROBOTICS</h2>
         <div class="section-sub-heading slide-up">TEAM AKATSUKI ROBOTICS · #37791</div>
-        <p class="section-subtitle slide-up">Competing in FIRST Tech Challenge — Hardware Division.</p>
+        <p class="section-subtitle slide-up">Competing in FIRST Tech Challenge — Hardware, Media &amp; Sponsors.</p>
+
+        <div class="roles-wrap" id="rolesWrap">
+            <div class="role-card" style="--i:0"><div class="rc-num">01</div><div><h3>🔧 Hardware</h3><p>Building, assembling and wiring the competition robot so it is mechanically sound and ready for every match.</p></div></div>
+            <div class="role-card" style="--i:1"><div class="rc-num">02</div><div><h3>📣 Media Manager</h3><p>Running the team's media — telling the Akatsuki Robotics story on our YouTube and Instagram channels.</p></div></div>
+            <div class="role-card" style="--i:2"><div class="rc-num">03</div><div><h3>🤝 Sponsor Finder</h3><p>Finding sponsors and partners to support parts, tools and competition costs — like the Mitty Verse fundraising outreach.</p></div></div>
+            <div class="role-card" style="--i:3"><div class="rc-num">04</div><div><h3>🙋 FTC Volunteer</h3><p>Helping out and supporting the FIRST Tech Challenge program.</p></div></div>
+        </div>
 
         <div class="ftc-card slide-up">
             <span class="ftc-badge">🏆 FIRST Tech Challenge</span>
@@ -1285,17 +1363,24 @@
                 I'm a member of <strong>Akatsuki Robotics</strong> (Team #37791), competing in
                 <strong>FIRST Tech Challenge (FTC)</strong>. I work on the
                 <strong>Hardware</strong> side of the team — building, assembling, wiring,
-                and maintaining the robot for competition, making sure it's mechanically
-                sound and ready for every match. I also serve as an
+                and maintaining the robot for competition. I'm also the team's
+                <strong>Media Manager</strong> and <strong>Sponsor Finder</strong>, and I serve as an
                 <strong>FTC Volunteer</strong>, helping out and supporting the program.
             </p>
 
             <div class="ftc-tech-stack">
-                <span class="ftc-tech-item">🙋 FTC Volunteer</span>
                 <span class="ftc-tech-item">🔧 Hardware & Assembly</span>
+                <span class="ftc-tech-item">📣 Media Manager</span>
+                <span class="ftc-tech-item">🤝 Sponsor Finder</span>
+                <span class="ftc-tech-item">🙋 FTC Volunteer</span>
                 <span class="ftc-tech-item">⚙️ Mechanical Build</span>
                 <span class="ftc-tech-item">🔌 Wiring</span>
                 <span class="ftc-tech-item">🤖 FTC Competition Robot</span>
+            </div>
+
+            <div class="ftc-channels" id="ftcChannels" hidden>
+                <a class="btn fill" id="ftcYT" target="_blank" rel="noopener" hidden>▶ Team YouTube</a>
+                <a class="btn ghost" id="ftcIG" target="_blank" rel="noopener" hidden>📸 Team Instagram</a>
             </div>
         </div>
 
@@ -1345,7 +1430,8 @@
         <div class="tech-grid">
             <div class="tech-card slide-left"><h3>💻 Core Programming</h3><div class="badges"><span>Python</span><span>C++</span><span>HTML / CSS</span><span>JavaScript</span></div></div>
             <div class="tech-card slide-up"><h3>🧠 AI &amp; Vision</h3><div class="badges"><span>OpenCV</span><span>MediaPipe</span><span>CVZone</span><span>Computer Vision</span><span>Hand Tracking</span></div></div>
-            <div class="tech-card slide-right"><h3>⚙️ Hardware &amp; Robotics</h3><div class="badges"><span>Arduino</span><span>Servo Motors</span><span>Serial Comms</span><span>FTC Hardware</span><span>Robotic Assembly</span><span>CAD Modeling (Basic)</span></div></div>
+            <div class="tech-card slide-right"><h3>⚙️ Hardware &amp; Robotics</h3><div class="badges"><span>Arduino</span><span>Servo Motors</span><span>Serial Comms</span><span>FTC Hardware</span><span>Robotic Assembly</span></div></div>
+            <div class="tech-card slide-up"><h3>🛠️ Design &amp; Automation</h3><div class="badges"><span>CAD Modeling</span><span>n8n</span><span>Workflow Automation</span></div></div>
         </div>
     </section>
 
@@ -1557,19 +1643,19 @@
     </section>
 
     <section class="section slide-up" id="minigame" style="text-align: center;">
-        <h2 class="section-title">ROBO RUNNER 🤖</h2>
-        <p style="color: #a0a0b5; margin-bottom: 20px;">Tap, click or press <b>Space</b> to jump (double jump works!). Collect gears ⚙️, dodge crates, spikes and drones. It gets faster!</p>
+        <h2 class="section-title">FTC FIELD RUN 🏁</h2>
+        <p style="color: #a0a0b5; margin-bottom: 20px; max-width: 720px; margin-left: auto; margin-right: auto; line-height: 1.7;">You're the driver! <b>WASD / arrows</b> to drive (or hold &amp; drag on touch). Grab samples, score them in the <b style="color:#19c8ff">basket</b>, dodge the rival robots, grab ⚡ for a speed boost, and <b style="color:#a06bff">park</b> in the ascent zone before time runs out. 60-second match!</p>
 
-        <div id="runWrap" style="position: relative; max-width: 700px; margin: 0 auto; border: 2px solid rgba(25,200,255,.45); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 22px rgba(0,0,0,0.45); user-select: none; -webkit-user-select: none;">
-            <canvas id="gameCanvas" width="700" height="350" style="background: #0f1522; display: block; width: 100%; touch-action: manipulation;"></canvas>
-            <div style="position: absolute; top: 12px; left: 18px; font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; color: #19c8ff; pointer-events: none;">
+        <div id="runWrap" style="position: relative; max-width: 700px; margin: 0 auto; border: 2px solid rgba(25,200,255,.45); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 34px rgba(0,0,0,0.5); user-select: none; -webkit-user-select: none; transform-origin: 50% 100%; will-change: transform;">
+            <canvas id="gameCanvas" width="700" height="440" style="background: #121a28; display: block; width: 100%; touch-action: none; cursor: crosshair;"></canvas>
+            <div style="position: absolute; top: 12px; left: 20px; font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; color: #19c8ff; pointer-events: none;">
                 SCORE: <span id="gameScore" style="font-weight: 800; color: #eef2f5;">0</span>
                 &nbsp;|&nbsp; BEST: <span id="gameBest" style="font-weight: 800; color: #eef2f5;">0</span>
             </div>
-            <div id="gameLives" style="position: absolute; top: 12px; right: 18px; font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; color: #a06bff; font-weight: 700; pointer-events: none;">LVL 1</div>
-            <div id="gameOverlay" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(11,13,18,0.78); font-family: 'Space Grotesk', sans-serif; cursor: pointer;">
-                <div id="gameOverlayTitle" style="font-size: 2rem; font-weight: 800; color: #eef2f5;">TAP TO START</div>
-                <div id="gameOverlaySub" style="color: #19c8ff; margin-top: 8px;">Jump, collect gears, survive</div>
+            <div id="gameLives" style="position: absolute; top: 12px; right: 20px; font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; color: #a06bff; font-weight: 700; pointer-events: none;">⏱ 60s</div>
+            <div id="gameOverlay" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(11,13,18,0.8); font-family: 'Space Grotesk', sans-serif; cursor: pointer; padding: 20px;">
+                <div id="gameOverlayTitle" style="font-size: 2rem; font-weight: 800; color: #eef2f5;">START MATCH</div>
+                <div id="gameOverlaySub" style="color: #19c8ff; margin-top: 8px; line-height: 1.6;">Tap / click here, or press Space</div>
             </div>
         </div>
     </section>
@@ -1667,237 +1753,277 @@
         document.addEventListener('touchend', hideLens);
         document.addEventListener('touchcancel', hideLens);
 
-        // 🎮 ROBO RUNNER — endless runner
+        // 🏁 FTC FIELD RUN — drive-the-robot mini game
         (function () {
             const canvas = document.getElementById('gameCanvas');
             const ctx = canvas.getContext('2d');
-            const W = canvas.width, H = canvas.height, GROUND = 290;
+            const W = canvas.width, H = canvas.height;
             const scoreEl = document.getElementById('gameScore');
             const bestEl = document.getElementById('gameBest');
-            const lvlEl = document.getElementById('gameLives');
+            const timeEl = document.getElementById('gameLives');
             const overlay = document.getElementById('gameOverlay');
             const ovTitle = document.getElementById('gameOverlayTitle');
             const ovSub = document.getElementById('gameOverlaySub');
             const wrap = document.getElementById('runWrap');
 
+            const MATCH = 60, AUTO_END = 10, ENDGAME = 45;
+            const BASKET = { x: 556, y: 16, w: 128, h: 84 };
+            const ASCENT = { x: 16, y: 340, w: 118, h: 84 };
+            const COLORS = { y: '#ffd24a', r: '#ff5f7a', b: '#4aa8ff' };
+
             let best = 0;
-            try { best = parseInt(localStorage.getItem('roboRunBest') || '0', 10) || 0; } catch (e) {}
+            try { best = parseInt(localStorage.getItem('ftcRunBest') || '0', 10) || 0; } catch (e) {}
             bestEl.textContent = best;
 
-            let running = false, dead = false, visible = true;
-            let speed, dist, gears, frame, nextSpawn, obstacles, pickups, parts, shake, player;
+            let state = 'idle', visible = true, last = 0;
+            let t, score, delivered, bonus, parked, robot, rivals, samples, cargo, parts, floats, spawnT, battT, shake, banner, bannerT;
+            const keys = {};
+            let ptr = null; // {x,y} drive target while pointer is held
 
-            const stars = Array.from({ length: 40 }, () => ({ x: Math.random() * W, y: Math.random() * 170, r: Math.random() * 1.4 + 0.3 }));
-            const far = Array.from({ length: 10 }, (_, i) => ({ x: i * 90, w: 60 + Math.random() * 40, h: 60 + Math.random() * 90 }));
-            const near = Array.from({ length: 7 }, (_, i) => ({ x: i * 130, w: 80 + Math.random() * 40, h: 40 + Math.random() * 70, seed: Math.random() }));
+            function rnd(a, b) { return a + Math.random() * (b - a); }
+            function inRect(x, y, r, pad) { pad = pad || 0; return x > r.x - pad && x < r.x + r.w + pad && y > r.y - pad && y < r.y + r.h + pad; }
+            function rr(x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+            }
 
             function reset() {
-                speed = 5; dist = 0; gears = 0; frame = 0; nextSpawn = 400;
-                obstacles = []; pickups = []; parts = []; shake = 0;
-                player = { x: 90, y: GROUND - 44, vy: 0, w: 32, h: 44, jumps: 0 };
-                scoreEl.textContent = 0; lvlEl.textContent = 'LVL 1';
+                t = 0; score = 0; delivered = 0; bonus = 0; parked = false; shake = 0; banner = ''; bannerT = 0;
+                robot = { x: 350, y: 300, vx: 0, vy: 0, ang: -Math.PI / 2, boost: 0, stun: 0, inv: 0 };
+                rivals = [mkRival(), mkRival()];
+                samples = []; cargo = []; parts = []; floats = []; spawnT = 0; battT = 8;
+                for (let i = 0; i < 5; i++) spawnSample();
+                scoreEl.textContent = '0'; timeEl.textContent = '⏱ ' + MATCH + 's';
             }
-            reset();
-
-            function score() { return Math.floor(dist / 12) + gears * 10; }
-            function level() { return 1 + Math.floor(score() / 150); }
-
-            function jump() {
-                if (!running) { return; }
-                if (player.jumps < 2) {
-                    player.vy = player.jumps === 0 ? -12.8 : -11.2;
-                    player.jumps++;
-                    for (let i = 0; i < 6; i++) parts.push({ x: player.x + player.w / 2, y: player.y + player.h, vx: (Math.random() - 0.5) * 3, vy: Math.random() * 1.5, a: 1, c: '#7fdcff' });
+            function mkRival() {
+                const r = { x: rnd(120, 580), y: rnd(120, 330), tx: 0, ty: 0, sp: rnd(85, 120) };
+                pickWay(r); return r;
+            }
+            function pickWay(r) { r.tx = rnd(40, W - 40); r.ty = rnd(110, H - 40); }
+            function spawnSample() {
+                for (let k = 0; k < 20; k++) {
+                    const x = rnd(40, W - 40), y = rnd(110, H - 40);
+                    if (inRect(x, y, BASKET, 30) || inRect(x, y, ASCENT, 30)) continue;
+                    const c = Math.random() < 0.3 ? 'y' : (Math.random() < 0.5 ? 'r' : 'b');
+                    samples.push({ x, y, c, kind: 'sample', bob: Math.random() * 6 }); return;
                 }
             }
+            function spawnBattery() {
+                const x = rnd(60, W - 60), y = rnd(120, H - 60);
+                if (!inRect(x, y, BASKET, 30) && !inRect(x, y, ASCENT, 30)) samples.push({ x, y, c: 'p', kind: 'battery', bob: 0 });
+            }
+            function burst(x, y, col, n) {
+                for (let i = 0; i < n; i++) parts.push({ x, y, vx: rnd(-140, 140), vy: rnd(-140, 140), a: 1, c: col });
+            }
+            function floatText(x, y, txt, col) { floats.push({ x, y, txt, a: 1, c: col }); }
 
             function start() {
-                reset(); running = true; dead = false;
+                reset(); state = 'run'; last = 0;
                 overlay.style.display = 'none';
+                wrap.style.transform = 'none';
+            }
+            function finish() {
+                state = 'over';
+                if (inRect(robot.x, robot.y, ASCENT, 0)) { parked = true; bonus += 40; score += 40; floatText(robot.x, robot.y - 20, 'PARKED +40', '#a06bff'); burst(robot.x, robot.y, '#a06bff', 24); }
+                scoreEl.textContent = score;
+                const isBest = score > best;
+                if (isBest) { best = score; bestEl.textContent = best; try { localStorage.setItem('ftcRunBest', String(best)); } catch (e) {} }
+                ovTitle.textContent = 'MATCH OVER — ' + score;
+                ovSub.innerHTML = (isBest && score > 0 ? '🏆 New best!<br>' : '') + delivered + ' samples scored · ' + (parked ? 'parked +40' : 'not parked') + (bonus - (parked ? 40 : 0) > 0 ? ' · combo +' + (bonus - (parked ? 40 : 0)) : '') + '<br><span style="color:#8b97a6">Click to play again</span>';
+                setTimeout(() => { overlay.style.display = 'flex'; }, 700);
             }
 
-            function gameOver() {
-                running = false; dead = true; shake = 14;
-                const sc = score();
-                if (sc > best) { best = sc; bestEl.textContent = best; try { localStorage.setItem('roboRunBest', String(best)); } catch (e) {} }
-                ovTitle.textContent = 'CRASHED — ' + sc;
-                ovSub.textContent = (sc >= best && sc > 0 ? 'New best! ' : '') + 'Tap to run again';
-                setTimeout(() => { overlay.style.display = 'flex'; }, 450);
-            }
-
-            function press(e) {
-                if (e && e.cancelable) e.preventDefault();
-                if (!running) { if (overlay.style.display !== 'none') start(); return; }
-                jump();
-            }
-            wrap.addEventListener('pointerdown', press);
-            document.addEventListener('keydown', (e) => {
-                if (e.code === 'Space' || e.code === 'ArrowUp') {
-                    if (running) { e.preventDefault(); jump(); }
-                    else if (visible && !dead && overlay.style.display !== 'none') { e.preventDefault(); start(); }
-                    else if (visible && dead && overlay.style.display !== 'none') { e.preventDefault(); start(); }
-                }
+            // ---- input ----
+            canvas.addEventListener('pointerdown', (e) => {
+                if (state !== 'run') return;
+                e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
+                ptr = { x: e.offsetX * W / canvas.clientWidth, y: e.offsetY * H / canvas.clientHeight };
             });
-            if ('IntersectionObserver' in window) {
-                new IntersectionObserver((en) => { visible = en[0].isIntersecting; }, { threshold: 0.2 }).observe(wrap);
-            }
-
-            function spawn() {
-                const r = Math.random();
-                if (r < 0.4) {
-                    const h = 34 + Math.floor(Math.random() * 22), w = 36 + Math.floor(Math.random() * 14);
-                    obstacles.push({ t: 'crate', x: W + 20, y: GROUND - h, w, h });
-                } else if (r < 0.75) {
-                    const n = Math.random() < 0.4 ? 2 : 1;
-                    obstacles.push({ t: 'spike', x: W + 20, y: GROUND - 28, w: 34 * n, h: 28, n });
-                } else {
-                    const hy = GROUND - 95 - Math.random() * 25;
-                    obstacles.push({ t: 'drone', x: W + 20, y: hy, w: 46, h: 26, base: hy, ph: Math.random() * 6 });
+            canvas.addEventListener('pointermove', (e) => {
+                if (ptr) { ptr.x = e.offsetX * W / canvas.clientWidth; ptr.y = e.offsetY * H / canvas.clientHeight; }
+            });
+            ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => canvas.addEventListener(ev, () => { ptr = null; }));
+            overlay.addEventListener('pointerdown', (e) => { e.preventDefault(); if (state !== 'run') start(); });
+            document.addEventListener('keydown', (e) => {
+                const k = e.key.toLowerCase();
+                if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'w', 'a', 's', 'd'].indexOf(k) > -1) {
+                    if (state === 'run' && visible) { keys[k] = true; if (k.indexOf('arrow') === 0 || k === ' ') e.preventDefault(); }
+                    else if ((k === ' ' || k === 'enter') && visible && state !== 'run' && overlay.style.display !== 'none') { e.preventDefault(); start(); }
                 }
-                if (Math.random() < 0.7) {
-                    const gx = W + 20 + 190, arc = Math.random() < 0.5;
-                    for (let i = 0; i < 3; i++) pickups.push({ x: gx + i * 38, y: GROUND - (arc ? 70 + Math.sin(i / 2 * Math.PI) * 55 : 60), r: 11, rot: 0 });
+                if (k === 'enter' && state !== 'run' && visible && overlay.style.display !== 'none') { start(); }
+            });
+            document.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
+            if ('IntersectionObserver' in window) new IntersectionObserver((en) => { visible = en[0].isIntersecting; }, { threshold: 0.15 }).observe(wrap);
+
+            // ---- update ----
+            function update(dt) {
+                t += dt;
+                const left = Math.max(0, MATCH - t);
+                timeEl.textContent = '⏱ ' + Math.ceil(left) + 's';
+                timeEl.style.color = t >= ENDGAME ? '#ff5f7a' : '#a06bff';
+                const phase = t < AUTO_END ? 'AUTO · SAMPLES ×2' : (t < ENDGAME ? 'TELEOP' : 'ENDGAME · PARK IN THE ASCENT ZONE');
+                if (phase !== banner) { banner = phase; bannerT = 2.2; }
+                if (bannerT > 0) bannerT -= dt;
+
+                // robot drive
+                const R = robot;
+                let ix = 0, iy = 0;
+                if (keys['a'] || keys['arrowleft']) ix -= 1;
+                if (keys['d'] || keys['arrowright']) ix += 1;
+                if (keys['w'] || keys['arrowup']) iy -= 1;
+                if (keys['s'] || keys['arrowdown']) iy += 1;
+                if (ptr && !ix && !iy) {
+                    const dx = ptr.x - R.x, dy = ptr.y - R.y, d = Math.hypot(dx, dy);
+                    if (d > 10) { ix = dx / d; iy = dy / d; }
                 }
-                nextSpawn = (300 + Math.random() * 260) * (0.75 + speed / 14);
-            }
+                const il = Math.hypot(ix, iy); if (il > 1) { ix /= il; iy /= il; }
+                if (R.stun > 0) { R.stun -= dt; ix = 0; iy = 0; }
+                if (R.inv > 0) R.inv -= dt;
+                if (R.boost > 0) R.boost -= dt;
+                const max = R.boost > 0 ? 340 : 215, acc = 1500;
+                R.vx += ix * acc * dt; R.vy += iy * acc * dt;
+                const fr = Math.pow(0.0005, dt); R.vx *= fr; R.vy *= fr;
+                const sp = Math.hypot(R.vx, R.vy); if (sp > max) { R.vx *= max / sp; R.vy *= max / sp; }
+                R.x += R.vx * dt; R.y += R.vy * dt;
+                if (sp > 25) { let da = Math.atan2(R.vy, R.vx) - R.ang; while (da > Math.PI) da -= Math.PI * 2; while (da < -Math.PI) da += Math.PI * 2; R.ang += da * Math.min(1, dt * 10); }
+                const m = 16 + 18;
+                if (R.x < m) { R.x = m; R.vx = 0; } if (R.x > W - m) { R.x = W - m; R.vx = 0; }
+                if (R.y < m) { R.y = m; R.vy = 0; } if (R.y > H - m) { R.y = H - m; R.vy = 0; }
+                if (R.boost > 0 && sp > 80 && Math.random() < 0.6) parts.push({ x: R.x - Math.cos(R.ang) * 16, y: R.y - Math.sin(R.ang) * 16, vx: rnd(-30, 30), vy: rnd(-30, 30), a: 0.8, c: '#ffd24a' });
 
-            function hit(a, b, pad) {
-                return a.x + pad < b.x + b.w - pad && a.x + a.w - pad > b.x + pad && a.y + pad < b.y + b.h - pad && a.y + a.h - pad > b.y + pad;
-            }
+                // spawns
+                spawnT -= dt; if (spawnT <= 0 && samples.filter((q) => q.kind === 'sample').length < 9) { spawnSample(); spawnT = 0.9; }
+                battT -= dt; if (battT <= 0) { if (!samples.some((q) => q.kind === 'battery')) spawnBattery(); battT = rnd(10, 16); }
 
-            function drawGear(x, y, r, rot) {
-                ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-                ctx.fillStyle = '#19c8ff'; ctx.strokeStyle = '#0a6f94'; ctx.lineWidth = 2;
-                ctx.beginPath();
-                for (let i = 0; i < 16; i++) {
-                    const ang = (i / 16) * Math.PI * 2, rad = i % 2 === 0 ? r : r * 0.74;
-                    ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-                }
-                ctx.closePath(); ctx.fill(); ctx.stroke();
-                ctx.fillStyle = '#0f1522'; ctx.beginPath(); ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2); ctx.fill();
-                ctx.restore();
-            }
-
-            function drawPlayer() {
-                const p = player, onGround = p.y >= GROUND - p.h - 0.5;
-                const run = Math.floor(frame / 6) % 2;
-                ctx.save(); ctx.translate(p.x, p.y);
-                // legs
-                ctx.fillStyle = '#6b7a8c';
-                if (onGround) {
-                    ctx.fillRect(7, p.h - 12, 7, 12 - (run ? 3 : 0));
-                    ctx.fillRect(18, p.h - 12, 7, 12 - (run ? 0 : 3));
-                } else { ctx.fillRect(7, p.h - 14, 7, 10); ctx.fillRect(18, p.h - 14, 7, 10); }
-                // body
-                ctx.fillStyle = '#c8d3df'; ctx.beginPath(); ctx.roundRect(3, 14, 26, 20, 5); ctx.fill();
-                ctx.fillStyle = '#19c8ff'; ctx.fillRect(12, 20, 8, 6);
-                // head
-                ctx.fillStyle = '#e4ebf2'; ctx.beginPath(); ctx.roundRect(4, 0, 24, 16, 5); ctx.fill();
-                ctx.fillStyle = '#0f1522'; ctx.fillRect(14, 4, 12, 7);
-                ctx.fillStyle = '#19c8ff'; ctx.fillRect(18, 6, 6, 3);
-                // antenna
-                ctx.strokeStyle = '#8392a3'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(8, -7); ctx.stroke();
-                ctx.fillStyle = '#a06bff'; ctx.beginPath(); ctx.arc(8, -8, 3, 0, Math.PI * 2); ctx.fill();
-                ctx.restore();
-            }
-
-            function drawObstacle(o) {
-                if (o.t === 'crate') {
-                    ctx.fillStyle = '#7d8a99'; ctx.fillRect(o.x, o.y, o.w, o.h);
-                    ctx.strokeStyle = '#4b5663'; ctx.lineWidth = 3; ctx.strokeRect(o.x + 1.5, o.y + 1.5, o.w - 3, o.h - 3);
-                    ctx.beginPath(); ctx.moveTo(o.x + 4, o.y + 4); ctx.lineTo(o.x + o.w - 4, o.y + o.h - 4); ctx.moveTo(o.x + o.w - 4, o.y + 4); ctx.lineTo(o.x + 4, o.y + o.h - 4); ctx.stroke();
-                } else if (o.t === 'spike') {
-                    ctx.fillStyle = '#ff5f7a';
-                    for (let i = 0; i < o.n; i++) {
-                        const bx = o.x + i * 34;
-                        ctx.beginPath(); ctx.moveTo(bx, GROUND); ctx.lineTo(bx + 17, o.y); ctx.lineTo(bx + 34, GROUND); ctx.closePath(); ctx.fill();
+                // pickups
+                for (let i = samples.length - 1; i >= 0; i--) {
+                    const q = samples[i];
+                    if (Math.hypot(q.x - R.x, q.y - R.y) < 26) {
+                        if (q.kind === 'battery') { R.boost = 5; samples.splice(i, 1); floatText(q.x, q.y - 10, '⚡ BOOST', '#ffd24a'); burst(q.x, q.y, '#ffd24a', 14); }
+                        else if (cargo.length < 3) { cargo.push(q.c); samples.splice(i, 1); burst(q.x, q.y, COLORS[q.c], 8); }
                     }
-                } else {
-                    ctx.fillStyle = '#a06bff'; ctx.beginPath(); ctx.roundRect(o.x, o.y + 6, o.w, 16, 8); ctx.fill();
-                    ctx.fillStyle = '#ff5f7a'; ctx.beginPath(); ctx.arc(o.x + o.w / 2, o.y + 14, 4, 0, Math.PI * 2); ctx.fill();
-                    ctx.strokeStyle = '#c9b6ff'; ctx.lineWidth = 2;
-                    const f = Math.floor(frame / 3) % 2 ? 4 : -4;
-                    ctx.beginPath(); ctx.moveTo(o.x + 6, o.y + 6); ctx.lineTo(o.x + 6, o.y + 2 + f); ctx.moveTo(o.x + o.w - 6, o.y + 6); ctx.lineTo(o.x + o.w - 6, o.y + 2 + f); ctx.stroke();
-                    ctx.beginPath(); ctx.moveTo(o.x + 0, o.y + 2 + f); ctx.lineTo(o.x + 12, o.y + 2 + f); ctx.moveTo(o.x + o.w - 12, o.y + 2 + f); ctx.lineTo(o.x + o.w, o.y + 2 + f); ctx.stroke();
                 }
-            }
+                // deliver
+                if (cargo.length && inRect(R.x, R.y, BASKET, 0)) {
+                    const mult = t < AUTO_END ? 2 : 1;
+                    let pts = 0; cargo.forEach((c) => { pts += (c === 'y' ? 15 : 10) * mult; });
+                    let combo = 0; if (cargo.length === 3) { combo = 10; }
+                    delivered += cargo.length; bonus += combo; score += pts + combo;
+                    floatText(BASKET.x + BASKET.w / 2, BASKET.y + BASKET.h + 10, '+' + (pts + combo) + (combo ? ' COMBO!' : ''), '#19c8ff');
+                    burst(BASKET.x + BASKET.w / 2, BASKET.y + BASKET.h / 2, '#19c8ff', 22);
+                    cargo = []; scoreEl.textContent = score;
+                }
 
-            function drawBackground() {
-                const g = ctx.createLinearGradient(0, 0, 0, H);
-                g.addColorStop(0, '#0b0f1a'); g.addColorStop(1, '#17203a');
-                ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-                ctx.fillStyle = '#9fb4cc';
-                stars.forEach((st) => { ctx.globalAlpha = 0.5; ctx.fillRect(st.x, st.y, st.r, st.r); });
-                ctx.globalAlpha = 1;
-                const off1 = (dist * 0.15) % 900, off2 = (dist * 0.4) % 910;
-                ctx.fillStyle = '#141b2e';
-                far.forEach((b) => { let x = b.x - off1; if (x < -b.w) x += 900; ctx.fillRect(x, GROUND - b.h - 20, b.w, b.h + 20); });
-                ctx.fillStyle = '#1a2440';
-                near.forEach((b) => {
-                    let x = b.x - off2; if (x < -b.w) x += 910;
-                    ctx.fillRect(x, GROUND - b.h, b.w, b.h);
-                    ctx.fillStyle = 'rgba(25,200,255,.35)';
-                    for (let wy = GROUND - b.h + 8; wy < GROUND - 8; wy += 16)
-                        for (let wx = x + 8; wx < x + b.w - 8; wx += 16)
-                            if (((wx * 7 + wy * 3 + Math.floor(b.seed * 100)) % 5) < 2) ctx.fillRect(wx, wy, 5, 6);
-                    ctx.fillStyle = '#1a2440';
+                // rivals
+                rivals.forEach((rv) => {
+                    const dx = rv.tx - rv.x, dy = rv.ty - rv.y, d = Math.hypot(dx, dy);
+                    if (d < 8) pickWay(rv); else { rv.x += dx / d * rv.sp * dt; rv.y += dy / d * rv.sp * dt; }
+                    if (R.inv <= 0 && Math.hypot(rv.x - R.x, rv.y - R.y) < 34) {
+                        const dd = Math.hypot(R.x - rv.x, R.y - rv.y) || 1;
+                        R.vx = (R.x - rv.x) / dd * 360; R.vy = (R.y - rv.y) / dd * 360; R.stun = 0.6; R.inv = 1.4; shake = 10;
+                        if (cargo.length) { const c = cargo.pop(); samples.push({ x: R.x + (R.x - rv.x) * 0.8, y: R.y + (R.y - rv.y) * 0.8, c, kind: 'sample', bob: 0 }); floatText(R.x, R.y - 24, 'DROPPED!', '#ff5f7a'); }
+                        burst(R.x, R.y, '#ff5f7a', 12);
+                    }
                 });
-                ctx.fillStyle = '#10161f'; ctx.fillRect(0, GROUND, W, H - GROUND);
-                ctx.fillStyle = '#19c8ff'; ctx.fillRect(0, GROUND, W, 2);
-                ctx.fillStyle = '#2a3750';
-                const dOff = (dist * 1) % 60;
-                for (let x = -dOff; x < W; x += 60) ctx.fillRect(x, GROUND + 22, 30, 3);
+                if (t > 30 && rivals.length < 3) rivals.push(mkRival());
+
+                if (shake > 0) shake *= Math.pow(0.02, dt);
+                if (t >= MATCH) finish();
             }
 
-            function loop() {
-                requestAnimationFrame(loop);
-                if (!visible) return;
-                frame++;
-                if (running) {
-                    speed = Math.min(11, 5 + dist / 4000);
-                    dist += speed;
-                    player.vy += 0.7; player.y += player.vy;
-                    if (player.y >= GROUND - player.h) {
-                        if (player.jumps > 0 || player.vy > 3) for (let i = 0; i < 5; i++) parts.push({ x: player.x + 16, y: GROUND, vx: (Math.random() - 0.5) * 3, vy: -Math.random() * 1.5, a: 1, c: '#7fdcff' });
-                        player.y = GROUND - player.h; player.vy = 0; player.jumps = 0;
-                    }
-                    nextSpawn -= speed;
-                    if (nextSpawn <= 0) spawn();
-                    obstacles.forEach((o) => { o.x -= speed; if (o.t === 'drone') o.y = o.base + Math.sin(frame / 14 + o.ph) * 14; });
-                    obstacles = obstacles.filter((o) => o.x + o.w > -20);
-                    pickups.forEach((p) => { p.x -= speed; p.rot += 0.08; });
-                    pickups = pickups.filter((p) => p.x > -30);
-                    for (const o of obstacles) {
-                        const box = o.t === 'spike' ? { x: o.x + 4, y: o.y + 6, w: o.w - 8, h: o.h - 6 } : o;
-                        if (hit(player, box, 6)) { gameOver(); break; }
-                    }
-                    for (let i = pickups.length - 1; i >= 0; i--) {
-                        const p = pickups[i];
-                        if (hit(player, { x: p.x - p.r, y: p.y - p.r, w: p.r * 2, h: p.r * 2 }, 0)) {
-                            pickups.splice(i, 1); gears++;
-                            for (let k = 0; k < 8; k++) parts.push({ x: p.x, y: p.y, vx: (Math.random() - 0.5) * 5, vy: (Math.random() - 0.5) * 5, a: 1, c: '#19c8ff' });
-                        }
-                    }
-                    scoreEl.textContent = score();
-                    lvlEl.textContent = 'LVL ' + level();
-                } else if (!dead) {
-                    dist += 2; // idle scroll on the title screen
+            // ---- drawing ----
+            function drawField(tt) {
+                ctx.fillStyle = '#121a28'; ctx.fillRect(0, 0, W, H);
+                ctx.strokeStyle = '#1b2638'; ctx.lineWidth = 1;
+                for (let x = 16; x <= W - 16; x += 112) { ctx.beginPath(); ctx.moveTo(x, 16); ctx.lineTo(x, H - 16); ctx.stroke(); }
+                for (let y = 16; y <= H - 16; y += 102) { ctx.beginPath(); ctx.moveTo(16, y); ctx.lineTo(W - 16, y); ctx.stroke(); }
+                ctx.strokeStyle = '#2c3d58'; ctx.lineWidth = 4; ctx.strokeRect(14, 14, W - 28, H - 28);
+                // basket
+                ctx.fillStyle = 'rgba(25,200,255,.10)'; ctx.fillRect(BASKET.x, BASKET.y, BASKET.w, BASKET.h);
+                ctx.save(); ctx.beginPath(); ctx.rect(BASKET.x, BASKET.y, BASKET.w, BASKET.h); ctx.clip();
+                ctx.strokeStyle = 'rgba(25,200,255,.35)'; ctx.lineWidth = 1;
+                for (let i = -BASKET.h; i < BASKET.w; i += 14) { ctx.beginPath(); ctx.moveTo(BASKET.x + i, BASKET.y); ctx.lineTo(BASKET.x + i + BASKET.h, BASKET.y + BASKET.h); ctx.stroke(); ctx.beginPath(); ctx.moveTo(BASKET.x + i + BASKET.h, BASKET.y); ctx.lineTo(BASKET.x + i, BASKET.y + BASKET.h); ctx.stroke(); }
+                ctx.restore();
+                ctx.strokeStyle = '#19c8ff'; ctx.lineWidth = 2; ctx.strokeRect(BASKET.x, BASKET.y, BASKET.w, BASKET.h);
+                ctx.fillStyle = '#19c8ff'; ctx.font = '700 12px Poppins, sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('BASKET', BASKET.x + BASKET.w / 2, BASKET.y + BASKET.h - 8);
+                // ascent
+                const pulse = t >= ENDGAME ? 0.12 + 0.12 * Math.sin(tt * 6) : 0.06;
+                ctx.fillStyle = 'rgba(160,107,255,' + pulse + ')'; ctx.fillRect(ASCENT.x, ASCENT.y, ASCENT.w, ASCENT.h);
+                ctx.setLineDash([7, 5]); ctx.strokeStyle = '#a06bff'; ctx.lineWidth = 2; ctx.strokeRect(ASCENT.x, ASCENT.y, ASCENT.w, ASCENT.h); ctx.setLineDash([]);
+                ctx.fillStyle = '#c9b6ff'; ctx.fillText('ASCENT +40', ASCENT.x + ASCENT.w / 2, ASCENT.y + ASCENT.h - 8);
+            }
+            function drawSample(q, tt) {
+                const y = q.y + Math.sin(tt * 3 + q.bob) * 2;
+                if (q.kind === 'battery') {
+                    ctx.fillStyle = '#ffd24a'; rr(q.x - 9, y - 12, 18, 24, 4); ctx.fill();
+                    ctx.fillStyle = '#121a28'; ctx.font = '700 14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('⚡', q.x, y + 5);
+                    return;
                 }
-                ctx.save();
-                if (shake > 0) { ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake); shake *= 0.85; if (shake < 0.5) shake = 0; }
-                drawBackground();
-                pickups.forEach((p) => drawGear(p.x, p.y, p.r, p.rot));
-                obstacles.forEach(drawObstacle);
-                if (!dead || shake > 0) drawPlayer();
-                for (let i = parts.length - 1; i >= 0; i--) {
-                    const q = parts[i]; q.x += q.vx; q.y += q.vy; q.a -= 0.05;
-                    if (q.a <= 0) { parts.splice(i, 1); continue; }
-                    ctx.globalAlpha = q.a; ctx.fillStyle = q.c; ctx.fillRect(q.x, q.y, 3, 3);
-                }
-                ctx.globalAlpha = 1;
+                ctx.fillStyle = COLORS[q.c]; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 2;
+                rr(q.x - 9, y - 9, 18, 18, 4); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(q.x - 6, y - 6, 8, 3);
+            }
+            function drawRobot(x, y, ang, body, accent, blink) {
+                ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+                if (blink) ctx.globalAlpha = 0.45;
+                ctx.fillStyle = '#0c1018';
+                [[-16, -20], [16, -20], [-16, 20], [16, 20]].forEach((p) => { ctx.fillRect(p[0] - 6, p[1] - 4, 12, 8); });
+                ctx.fillStyle = body; rr(-20, -18, 40, 36, 7); ctx.fill();
+                ctx.fillStyle = accent; ctx.fillRect(-4, -18, 8, 36);
+                ctx.fillStyle = '#e9f7ff'; ctx.beginPath(); ctx.moveTo(24, 0); ctx.lineTo(13, -8); ctx.lineTo(13, 8); ctx.closePath(); ctx.fill();
                 ctx.restore();
             }
-            loop();
+
+            function render(tt) {
+                ctx.save();
+                if (shake > 0.5) ctx.translate(rnd(-shake, shake) * 0.5, rnd(-shake, shake) * 0.5);
+                drawField(tt);
+                samples.forEach((q) => drawSample(q, tt));
+                rivals.forEach((rv) => { drawRobot(rv.x, rv.y, Math.atan2(rv.ty - rv.y, rv.tx - rv.x), '#7a4650', '#ff5f7a', false); });
+                if (robot) {
+                    drawRobot(robot.x, robot.y, robot.ang, '#c8d3df', robot.boost > 0 ? '#ffd24a' : '#19c8ff', robot.inv > 0 && Math.floor(tt * 14) % 2 === 0);
+                    cargo.forEach((c, i) => { ctx.fillStyle = COLORS[c]; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 1.5; rr(robot.x - 25 + i * 17, robot.y - 40, 15, 15, 3); ctx.fill(); ctx.stroke(); });
+                }
+                for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.x += p.vx * 0.016; p.y += p.vy * 0.016; p.a -= 0.03; if (p.a <= 0) { parts.splice(i, 1); continue; } ctx.globalAlpha = p.a; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, 3, 3); }
+                ctx.globalAlpha = 1;
+                for (let i = floats.length - 1; i >= 0; i--) { const f = floats[i]; f.y -= 0.7; f.a -= 0.014; if (f.a <= 0) { floats.splice(i, 1); continue; } ctx.globalAlpha = f.a; ctx.fillStyle = f.c; ctx.font = '800 15px Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(f.txt, f.x, f.y); }
+                ctx.globalAlpha = 1;
+                if (state === 'run' && bannerT > 0) {
+                    ctx.globalAlpha = Math.min(1, bannerT);
+                    ctx.font = '700 13px Poppins, sans-serif'; ctx.fillStyle = 'rgba(11,13,18,.85)'; const tw = ctx.measureText(banner).width + 36; rr(W / 2 - tw / 2 - 40, 44, tw + 80, 30, 15); ctx.fill();
+                    ctx.fillStyle = t >= ENDGAME ? '#c9b6ff' : '#19c8ff'; ctx.font = '700 13px Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(banner, W / 2, 64);
+                    ctx.globalAlpha = 1;
+                }
+                ctx.restore();
+            }
+
+            // ---- scroll-driven tilt of the whole field ----
+            let tilt = 0;
+            function updateTilt() {
+                let target = 0;
+                if (state !== 'run') {
+                    const r = wrap.getBoundingClientRect(), c = r.top + r.height / 2, v = innerHeight;
+                    target = Math.max(-1, Math.min(1, (c - v / 2) / (v * 0.6))) * 16;
+                }
+                tilt += (target - tilt) * 0.12;
+                wrap.style.transform = Math.abs(tilt) < 0.05 && state === 'run' ? 'none' : 'perspective(1000px) rotateX(' + tilt.toFixed(2) + 'deg) scale(' + (1 - Math.abs(tilt) * 0.004).toFixed(3) + ')';
+            }
+
+            function loop(ts) {
+                requestAnimationFrame(loop);
+                if (!visible) { last = 0; return; }
+                const tt = ts / 1000;
+                const dt = last ? Math.min(0.05, tt - last) : 0.016; last = tt;
+                if (state === 'idle') { reset(); state = 'idle2'; }
+                if (state === 'run') update(dt);
+                else if (state === 'idle2') { /* title screen: rivals roam */ rivals.forEach((rv) => { const dx = rv.tx - rv.x, dy = rv.ty - rv.y, d = Math.hypot(dx, dy); if (d < 8) pickWay(rv); else { rv.x += dx / d * rv.sp * dt; rv.y += dy / d * rv.sp * dt; } }); }
+                updateTilt();
+                render(tt);
+            }
+            reset(); state = 'idle2';
+            requestAnimationFrame(loop);
         })();
     </script>
 
@@ -1990,17 +2116,17 @@ n.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click
     },
     about:function(){lines(['SARTHAK YADAV'],'c');lines(['Student at Knowledge Tree World School, Gurugram.','Olympiad scholar, robotics enthusiast and software developer.','I build real hardware driven by Python + computer vision.']);},
     whoami:function(){line('guest@visitor  (you)','c');line('Welcome! You are exploring the portfolio of Sarthak Yadav.');},
-    skills:function(){line('[ SKILLS ]','c');lines(['  Python ........ AI + computer vision scripts','  C++ ........... Arduino firmware','  Arduino ....... servos, serial communication','  OpenCV ........ real-time hand tracking','  CAD ........... basic 3D modeling for robot parts']);},
+    skills:function(){line('[ SKILLS ]','c');lines(['  Python ........ AI + computer vision scripts','  C++ ........... Arduino firmware','  Arduino ....... servos, serial communication','  OpenCV ........ real-time hand tracking','  CAD ........... 3D modeling for robot parts','  n8n ........... workflow automation']);},
     robotics:function(){line('[ MITTY VERSE — AI ROBOTIC HAND ]','c');lines(['A robotic hand that copies my real hand in real time.','Camera -> OpenCV/MediaPipe -> finger array -> Arduino -> servos.']);line('Serial string example:  $11111','c');line('  1 = finger up, 0 = finger down (thumb to pinky)');},
-    projects:function(){line('[ PROJECTS ]','c');lines(['  1. AI Robotic Hand (Python + Arduino)  -> type: robotics','  2. FTC Robot Hardware (Akatsuki #37791) -> type: ftc','  3. Fundraising Outreach with Mitty Verse (3 days, Felix Plaza)','  4. This portfolio + Robo Runner game  -> type: play']);},
+    projects:function(){line('[ PROJECTS ]','c');lines(['  1. AI Robotic Hand (Python + Arduino)  -> type: robotics','  2. FTC Robot Hardware (Akatsuki #37791) -> type: ftc','  3. Fundraising Outreach with Mitty Verse (3 days, Felix Plaza)','  4. This portfolio + FTC Field Run game  -> type: play']);},
     olympiads:function(){line('[ OLYMPIADS & EVENTS ]','c');lines(['  SOF National Science Olympiad ... School Rank 2, Intl Rank 296','  Intl. Reasoning & Aptitude ...... Class Rank 1st (2024-25)','  Intl. Olympiad of Math .......... Class Rank 2nd (2022-23, 2023-24)']);line('  Also: table tennis, French language event, chess club','m');line("  Type 'goto olympiads' to see them all.",'m');},
-    ftc:function(){line('[ AKATSUKI ROBOTICS — FTC #37791 ]','c');lines(['FIRST Tech Challenge team. I work on hardware and volunteer.','We also ran a 3-day fundraising outreach at Felix Plaza with Mitty Verse.']);},
+    ftc:function(){line('[ AKATSUKI ROBOTICS — FTC #37791 ]','c');lines(['FIRST Tech Challenge team. My roles:','  - Hardware (build, assemble, wire)','  - Media Manager (YouTube + Instagram)','  - Sponsor Finder (funding and partners)','  - FTC Volunteer','We also ran a 3-day fundraising outreach at Felix Plaza with Mitty Verse.']);},
     education:function(){line('[ EDUCATION ]','c');lines(['  Knowledge Tree World School, Gurugram','  2nd to 6th Grade  (2022 - Present)  CBSE','  Before: BYJU\'S, Oda Class, Vedantu (early grades)']);},
     goals:function(){line('[ GOALS ]','c');lines(['  [ ] Study Robotics & AI at a top global university','  [ ] Keep building real robots with computer vision','  [ ] Grow with Akatsuki Robotics and keep winning olympiads']);},
     contact:function(){lines(['Email   : sarthakyadav07911@gmail.com','GitHub  : github.com/SarthakYadav-07','LinkedIn: linkedin.com/in/sarthak-yadav-6b129b442']);line("  Tip: 'open github' opens it for you.",'m');},
     ls:function(){line('Sections you can visit with: goto <name>','c');line('  '+Object.keys(SECTIONS).join('   '));},
     neofetch:function(){
-      lines(['       .--.        sarthak@portfolio','      |o_o |       -----------------','      |:_/ |       Name:    Sarthak Yadav','     //   \\ \\      School:  Knowledge Tree World School','    (|     | )     Team:    Akatsuki Robotics #37791','   /\'\\_   _/`\\     Stack:   Python, C++, Arduino, OpenCV, CAD','   \\___)=(___/     Focus:   Robotics + AI','                    Shell:   portfolio-cli 2.0'],'c');
+      lines(['       .--.        sarthak@portfolio','      |o_o |       -----------------','      |:_/ |       Name:    Sarthak Yadav','     //   \\ \\      School:  Knowledge Tree World School','    (|     | )     Team:    Akatsuki Robotics #37791','   /\'\\_   _/`\\     Stack:   Python, C++, Arduino, OpenCV, CAD, n8n','   \\___)=(___/     Focus:   Robotics + AI','                    Shell:   portfolio-cli 2.0'],'c');
     },
     banner:function(){lines(['  ____    _    ____ _____ _   _    _    _  __','/ ___|  / \\  |  _ \\_   _| | | |  / \\  | |/ /','\\___ \\ / _ \\ | |_) || | | |_| | / _ \\ | \' / ','  ___) / ___ \\|  _ < | | |  _  |/ ___ \\| . \\ ','|____/_/   \\_\\_| \\_\\|_| |_| |_/_/   \\_\\_|\\_\\'],'c');},
     joke:function(){line(pick(JOKES));},
@@ -2010,7 +2136,7 @@ n.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click
     history:function(){if(!hist.length)line('(empty)','m');hist.forEach(function(h,i){line('  '+(i+1)+'  '+h);});},
     clear:function(){out.textContent='';},
     exit:function(){close();},
-    play:function(){line('Launching Robo Runner...','c');setTimeout(function(){goTo('game');},350);},
+    play:function(){line('Launching FTC Field Run...','c');setTimeout(function(){goTo('game');},350);},
     matrix:function(){
       var chars='01アイウエオカキクケコ$#<>{}',n=0,iv=setInterval(function(){
         var t='';for(var i=0;i<46;i++)t+=Math.random()<.35?chars.charAt(Math.floor(Math.random()*chars.length)):' ';
@@ -2123,6 +2249,84 @@ n.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click
     f.textContent='';var i=document.createElement('iframe');i.src=b.dataset.src;i.allowFullscreen=true;i.title='Instagram embed';f.appendChild(i);
     f.hidden=false;o.href=b.dataset.link;o.hidden=false;
   });
+})();
+</script>
+
+<script>
+// ====== FTC TEAM CHANNELS — paste your links between the quotes ======
+var FTC_LINKS = { youtube: '', instagram: '' };
+// =====================================================================
+(function(){
+  var box=document.getElementById('ftcChannels');
+  if(box){var any=false;[['ftcYT','youtube'],['ftcIG','instagram']].forEach(function(p){var a=document.getElementById(p[0]),u=FTC_LINKS[p[1]];if(a&&u){a.href=u;a.hidden=false;any=true;}});box.hidden=!any;}
+})();
+</script>
+<script>
+// ====== AVATAR REVEAL (cutout in front, room revealed on hover / scroll) ======
+(function(){
+  var st=document.getElementById('avStage');if(!st)return;
+  var inner=document.getElementById('avInner'),prof=document.querySelector('.profile');
+  var hover=false,tx=.5,ty=.55,cx=.5,cy=.6,r=1,vis=true,tt=null;
+  if(window.matchMedia&&matchMedia('(hover: none)').matches){var h=document.getElementById('avHint');if(h)h.textContent='✨ Tap & drag to reveal my world';}
+  function onMove(e){var b=st.getBoundingClientRect();tx=(e.clientX-b.left)/b.width;ty=(e.clientY-b.top)/b.height;}
+  st.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hover=true;onMove(e);st.classList.add('used');}});
+  st.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hover=false;});
+  st.addEventListener('pointermove',onMove);
+  st.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'){hover=true;onMove(e);st.classList.add('used');clearTimeout(tt);}});
+  ['pointerup','pointercancel'].forEach(function(ev){st.addEventListener(ev,function(e){if(e.pointerType!=='mouse'){tt=setTimeout(function(){hover=false;},1600);}});});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting;},{threshold:0}).observe(st);}
+  (function frame(){
+    requestAnimationFrame(frame);if(!vis)return;
+    var w=st.clientWidth,pr=prof.getBoundingClientRect(),total=Math.max(1,prof.offsetHeight-innerHeight*.7);
+    var sp=Math.min(1,Math.max(0,-pr.top/total));
+    var target=Math.max(hover?w*.62:0,sp*w*.55);
+    var gx=hover?tx:.5,gy=hover?ty:.6;
+    cx+=(gx-cx)*.12;cy+=(gy-cy)*.12;r+=(target-r)*.1;
+    st.style.setProperty('--mx',(cx*100)+'%');st.style.setProperty('--my',(cy*100)+'%');st.style.setProperty('--r',Math.max(1,r)+'px');
+    st.style.setProperty('--px',(cx-.5).toFixed(3));st.style.setProperty('--py',(cy-.5).toFixed(3));
+    inner.style.transform='rotateX('+(hover?-(ty-.5)*12:0)+'deg) rotateY('+(hover?(tx-.5)*16:0)+'deg)';
+  })();
+})();
+</script>
+<script>
+// ====== SCROLL-DRIVEN EFFECTS ======
+(function(){
+  function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+  // 1) scrub-highlight words of the About heading
+  var ah=document.querySelector('.about-heading'),words=[];
+  if(ah){var txt=ah.textContent.trim().split(/\s+/);ah.textContent='';txt.forEach(function(t,i){var sp=document.createElement('span');sp.className='w';sp.textContent=t;ah.appendChild(sp);if(i<txt.length-1)ah.appendChild(document.createTextNode(' '));words.push(sp);});}
+  // 2) sticky role cards stack
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.role-card'));
+  // 3) timeline fill
+  var tl=document.querySelector('.timeline');
+  // 4) scrollspy rail
+  var ids=[['home','Home'],['about','About'],['skills','What I Do'],['robotics','Robotics'],['ftc','FTC'],['tech-stack','Tech'],['education','Education'],['olympiads','Olympiads'],['goals','Goals'],['minigame','Game']];
+  var rail=document.createElement('div');rail.id='spy';
+  var links=ids.map(function(p){var a=document.createElement('a');a.href='#'+p[0];a.setAttribute('aria-label',p[1]);var sp=document.createElement('span');sp.textContent=p[1];a.appendChild(sp);rail.appendChild(a);return a;});
+  document.body.appendChild(rail);
+  function tick(){
+    var vh=innerHeight;
+    if(words.length){var r=ah.getBoundingClientRect(),p=clamp((vh*.85-r.top)/(vh*.5),0,1),n=words.length;words.forEach(function(w,i){var v=clamp(p*(n+2)-i,0,1);w.style.opacity=(.18+.82*v).toFixed(2);});}
+    cards.forEach(function(c,i){var nx=cards[i+1];if(!nx){c.style.transform='';return;}var top=parseFloat(getComputedStyle(c).top)||0,d=nx.getBoundingClientRect().top-(top+20),t=clamp(1-d/c.offsetHeight,0,1);c.style.transform='scale('+(1-t*.06).toFixed(3)+')';c.style.filter='brightness('+(1-t*.4).toFixed(2)+')';});
+    if(tl){var r2=tl.getBoundingClientRect();tl.style.setProperty('--tl',clamp((vh*.6-r2.top)/r2.height,0,1).toFixed(3));}
+    var cur=0;ids.forEach(function(p,i){var el=document.getElementById(p[0]);if(el&&el.getBoundingClientRect().top<vh*.45)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+  }
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+  // 5) count-up stats
+  var honors=document.querySelectorAll('#olympiads .medal-card').length;
+  var sh=document.getElementById('statHonors');if(sh&&honors)sh.setAttribute('data-count',honors);
+  var done=false;
+  function count(){
+    if(done)return;done=true;
+    document.querySelectorAll('#statsBand b').forEach(function(b){
+      var end=parseInt(b.getAttribute('data-count'),10)||0,pre=b.getAttribute('data-prefix')||'',suf=b.getAttribute('data-suffix')||'',t0=null;
+      function step(t){if(!t0)t0=t;var k=clamp((t-t0)/1400,0,1),e=1-Math.pow(1-k,3);b.textContent=pre+Math.round(end*e)+suf;if(k<1)requestAnimationFrame(step);}
+      requestAnimationFrame(step);
+    });
+  }
+  var band=document.getElementById('statsBand');
+  if(band&&'IntersectionObserver' in window){new IntersectionObserver(function(en){if(en[0].isIntersecting)count();},{threshold:.4}).observe(band);}else count();
 })();
 </script>
 </body>
